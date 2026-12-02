@@ -13,8 +13,7 @@
   ],
   "properties": {
     "id": {
-      "type": "string",
-      "pattern": "^(REQ|SRC|CON|ART|TEST|OBS)-[0-9]{3,}$"
+      "$ref": "#/$defs/recordId"
     },
     "kind": {
       "enum": [
@@ -44,7 +43,7 @@
     },
     "origin": {
       "type": "string",
-      "pattern": "^SRC-[0-9]{3,}$"
+      "pattern": "^SRC-[0-9]{3,}(?![\\s\\S])"
     },
     "location": {
       "type": "string",
@@ -133,12 +132,15 @@
     }
   ],
   "$defs": {
+    "recordId": {
+      "type": "string",
+      "pattern": "^(REQ|SRC|CON|ART|TEST|OBS)-[0-9]{3,}(?![\\s\\S])"
+    },
     "idList": {
       "type": "array",
       "uniqueItems": true,
       "items": {
-        "type": "string",
-        "pattern": "^(REQ|SRC|CON|ART|TEST|OBS)-[0-9]{3,}$"
+        "$ref": "#/$defs/recordId"
       }
     }
   }

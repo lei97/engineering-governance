@@ -1,0 +1,6 @@
+id: SRC-1000
+kind: source
+title: 四位数字的合法编号
+status: proposed
+statement: 来源编号由合法前缀与至少三位数字组成。
+location: examples/id-format

@@ -1,18 +1,24 @@
 import errno
+import json
+import os
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
 import yaml
+from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
-from validate_truth import validate_path, load_restricted
+from validate_truth import validate_path, load_restricted, main as validation_main
 ROOT = Path(__file__).resolve().parents[1]
 SUFFIX_EXAMPLES = ROOT / 'examples/file-suffix'
+ID_EXAMPLES = ROOT / 'examples/id-format'
 
 INVALID_DIAGNOSTICS = {
     '00-support/SRC-001.yaml': [],
@@ -79,6 +85,32 @@ class ValidationTests(unittest.TestCase):
                 self.assert_invalid_examples(examples)
 
 
+class IdentifierTests(unittest.TestCase):
+    def test_identifier_examples(self):
+        self.assertEqual(validate_path(ID_EXAMPLES / 'valid'), ([], 1))
+
+        invalid = ID_EXAMPLES / 'invalid'
+        errors, count = validate_path(invalid)
+        self.assertEqual(count, 1)
+        self.assertEqual(len(errors), 1, errors)
+        self.assertTrue(errors[0].startswith(f'{invalid / "trailing-newline.yaml"} [id]: '), errors)
+
+    def test_schema_requires_complete_identifiers(self):
+        schema = json.loads((ROOT / 'schemas/knowledge.schema.json').read_text(encoding='utf-8'))
+        validator = Draft202012Validator(schema)
+        record = load_restricted(ROOT / 'examples/valid/REQ-001.yaml')
+        for suffix in ('', '\n', ' '):
+            cases = [
+                ('id', f'REQ-001{suffix}', ['id']),
+                ('origin', f'SRC-001{suffix}', ['origin']),
+                ('relations', {'verified_by': [f'TEST-001{suffix}']}, ['relations', 'verified_by', 0]),
+            ]
+            for field, value, path in cases:
+                with self.subTest(field=field, suffix=suffix):
+                    errors = list(validator.iter_errors({**record, field: value}))
+                    self.assertEqual([list(error.path) for error in errors], [path] if suffix else [])
+
+
 class BatchDiagnosticsTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
@@ -130,6 +162,23 @@ class BatchDiagnosticsTests(unittest.TestCase):
         self.assert_batch_diagnostics(path, 'id', f'{path}: missing origin SRC-998')
 
 
+class ScandirResults:
+    def __init__(self, entries):
+        self.entries = iter(entries)
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        return next(self.entries)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        return False
+
+
 class InputDiscoveryTests(unittest.TestCase):
     def run_validator(self, directory):
         return subprocess.run(
@@ -150,6 +199,107 @@ class InputDiscoveryTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout.strip(), 'PASS: 1 YAML records; 0 errors')
         self.assertEqual(result.stderr, '')
+
+    def test_unreadable_directory_reports_error_and_continues(self):
+        with tempfile.TemporaryDirectory() as temp:
+            batch = Path(temp)
+            denied = batch / 'first'
+            denied.mkdir()
+            later = batch / 'later'
+            later.mkdir()
+            shutil.copyfile(ROOT / 'examples/valid/SRC-002.yaml', later / 'SRC-002.yaml')
+            shutil.copyfile(ROOT / 'examples/valid/SRC-001.yaml', denied / 'SRC-001.yaml')
+            real_scandir = os.scandir
+
+            def scan(path):
+                if Path(path) == denied:
+                    raise PermissionError(errno.EACCES, 'Permission denied', path)
+                return real_scandir(path)
+
+            with patch.object(os, 'scandir', scan):
+                errors, count = validate_path(batch)
+                self.assertEqual(count, 1)
+                self.assertEqual(errors, [f'{denied}: cannot scan directory: Permission denied'])
+
+                invalid = later / 'REQ-004.yaml'
+                shutil.copyfile(ROOT / 'examples/invalid/dangling-reference.yaml', invalid)
+                errors, count = validate_path(batch)
+
+            self.assertEqual(count, 2)
+            self.assertCountEqual(errors, [
+                f'{denied}: cannot scan directory: Permission denied',
+                f'{invalid}: missing origin SRC-999',
+            ])
+
+    def test_interrupted_scan_preserves_discovered_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            batch = Path(temp)
+            interrupted = batch / 'partial'
+            interrupted.mkdir()
+            invalid = interrupted / 'REQ-004.yaml'
+            shutil.copyfile(ROOT / 'examples/invalid/dangling-reference.yaml', invalid)
+            shutil.copyfile(ROOT / 'examples/valid/SRC-001.yaml', batch / 'SRC-001.yaml')
+            real_scandir = os.scandir
+
+            def entries_before_error(entry):
+                yield entry
+                raise OSError(errno.EIO, 'Input/output error')
+
+            def scan(path):
+                if Path(path) == interrupted:
+                    with real_scandir(path) as entries:
+                        entry = next(entries)
+                    return ScandirResults(entries_before_error(entry))
+                return real_scandir(path)
+
+            with patch.object(os, 'scandir', scan):
+                errors, count = validate_path(batch)
+
+            self.assertEqual(count, 2)
+            self.assertCountEqual(errors, [
+                f'{interrupted}: cannot scan directory: Input/output error',
+                f'{invalid}: missing origin SRC-999',
+            ])
+
+    def test_inaccessible_entry_type_fails_discovery(self):
+        with tempfile.TemporaryDirectory() as temp:
+            batch = Path(temp)
+            shutil.copyfile(ROOT / 'examples/valid/SRC-001.yaml', batch / 'SRC-001.yaml')
+            real_scandir = os.scandir
+
+            class UninspectableDirectory:
+                name = 'nested'
+
+                def is_dir(self, *, follow_symlinks=True):
+                    raise PermissionError(errno.EACCES, 'Permission denied')
+
+            def scan(path):
+                with real_scandir(path) as entries:
+                    return ScandirResults([*entries, UninspectableDirectory()])
+
+            with patch.object(os, 'scandir', scan):
+                errors, count = validate_path(batch)
+
+            self.assertEqual(count, 1)
+            self.assertEqual(errors, [f'{batch / "nested"}: cannot inspect directory entry: Permission denied'])
+
+    def test_inaccessible_scan_root_has_failure_summary(self):
+        with tempfile.TemporaryDirectory() as temp:
+            batch = Path(temp) / 'blocked' / 'records'
+            error = PermissionError(errno.EACCES, 'Permission denied', batch)
+            output, diagnostics = StringIO(), StringIO()
+            with (
+                patch.object(Path, 'stat', side_effect=error),
+                patch.object(os, 'scandir', side_effect=error),
+                patch.object(sys, 'argv', ['validate_truth.py', str(batch)]),
+                redirect_stdout(output),
+                redirect_stderr(diagnostics),
+            ):
+                exit_code = validation_main()
+
+            self.assertEqual(exit_code, 1)
+            self.assertEqual(output.getvalue().strip(), 'FAIL: 0 YAML records; 1 errors')
+            self.assertEqual(diagnostics.getvalue().strip(), f'ERROR: {batch}: cannot scan directory: Permission denied')
 
     def test_mixed_batch_reports_each_unsupported_file_and_validates_yaml(self):
         with tempfile.TemporaryDirectory() as temp:

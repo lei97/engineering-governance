@@ -1,0 +1,6 @@
+id: "SRC-1000\n"
+kind: source
+title: 末尾带换行的编号
+status: proposed
+statement: 这个来源编号在数字之后多了一个换行符。
+location: examples/id-format

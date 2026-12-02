@@ -1,6 +1,6 @@
 ---
 name: engineering-governance
-description: Apply transparent engineering governance to software tasks, including source-of-truth YAML, scoped changes, evidence review, and standard, creative, learning, reverse, or repair workflows. Use when planning, modifying, investigating, or verifying repository work.
+description: Apply transparent engineering governance to software tasks, including human-Agent collaboration, shared requirements, scoped changes, deterministic checks, evidence review, and standard, creative, learning, reverse, or repair workflows. Use when planning, modifying, investigating, or verifying repository work.
 ---
 
 # Engineering Governance
@@ -11,9 +11,10 @@ The Engineering Governance distribution's `specifications/` files are the author
 
 1. Identify user intent, authority, repository state, existing changes, and task boundaries.
 2. Locate the governance root as described below. Select `standard`, `creative`, `learning`, `reverse`, or `repair` using `specifications/modes.md` there. Read the matching `references/<mode>.md` as needed.
-3. Apply `specifications/principles.md` and `specifications/change-protocol.md` from that root, including the interpretation check for work based on confirmed requirements.
+3. Apply `specifications/principles.md` and `specifications/change-protocol.md` from that root, including the interpretation check, collaboration and handoff, and deterministic verification and practice feedback. Keep the process proportional to impact; reuse existing project records.
 4. For truth records, consult `specifications/source-of-truth.md` and `specifications/yaml-profile.md` at that root. With the dependencies installed, run `python3 "<governance-root>/scripts/validate_truth.py" "<record-directory>"`, substituting the resolved governance root and the target project's record directory. Verify the intended meaning separately from structural validation.
-5. Report changed files, checks run, remaining uncertainty, and required human decisions.
+5. Use available deterministic checks for the confirmed constraints they actually cover; verify behavior separately. Do not treat an experimental checker as an enforced gate.
+6. Report changed files, checks run, remaining uncertainty, and required human decisions. For a handoff or a reusable finding, follow the change protocol; do not create additional records by default.
 
 ## Portability
 

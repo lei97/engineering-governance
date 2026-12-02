@@ -22,6 +22,8 @@ python3 -m zipfile -e /tmp/engineering-governance-full.zip /tmp/engineering-gove
 
 将解压后的 `skills/engineering-governance/` 目录安装或链接到当前 Agent 宿主的 Skill 搜索路径，保留目录内的 `SKILL.md` 和 `references/`。使用完整包时，向 Agent 提供完整包解压根目录，或在启动 Agent 的环境中设置 `ENGINEERING_GOVERNANCE_ROOT`。在源码树或完整包内直接使用 Skill 时，也可以从其真实文件路径定位根目录。
 
+单独升级 Skill 时，核对它要求的兼容标识与完整包中 `specifications/change-protocol.md` 的标识一致。若所需文件缺失或未找到匹配标识，Skill 使用随包摘要。使用同一提交构建的包可以同步获得同一修订的规则。
+
 ## 在目标项目中验证 YAML
 
 各项目维护自己的 `truth/`。以下命令在目标项目根目录执行。已有虚拟环境时，直接激活并使用它执行依赖安装和校验。

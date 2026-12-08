@@ -1,30 +1,30 @@
-# 在其他项目中使用 Engineering Governance
+# Using Engineering Governance in Another Project
 
-| 分发包 | 内容 | 适用任务 |
+| Bundle | Contents | Use when |
 | --- | --- | --- |
-| `light` | Skill、模式参考与治理摘要 | 用 Agent 梳理任务边界、需求解释和工作证据 |
-| `full` | 轻量包的全部内容、权威规范、Schema、校验器与依赖清单 | 需要查阅完整规范或验证项目真源记录 |
+| `light` | Skill, mode references, principles, and change protocol | Apply the governance workflow from a standalone Skill |
+| `full` | Everything in `light`, plus the canonical specifications, Schema, validator, and dependency list | Inspect the full rules and check a project's truth records |
 
-## 构建与安装
+## Build and install
 
-已有 ZIP 的使用者可以直接解压。维护者在 Engineering Governance 源码目录运行构建命令，选择所需的分发包与尚未使用的输出路径。
+Build from the Engineering Governance source directory using a new output path. If you already have a ZIP, start with extraction.
 
 ```sh
 python3 scripts/build_distribution.py light /tmp/engineering-governance-light.zip
 python3 scripts/build_distribution.py full /tmp/engineering-governance-full.zip
 ```
 
-下例将完整包解压到 `/tmp/engineering-governance-full`，其中包含本指南。轻量包可按同样方式解压。
+Extract either bundle to its own directory.
 
 ```sh
 python3 -m zipfile -e /tmp/engineering-governance-full.zip /tmp/engineering-governance-full
 ```
 
-将解压后的 `skills/engineering-governance/` 目录安装或链接到当前 Agent 宿主的 Skill 搜索路径，保留目录内的 `SKILL.md` 和 `references/`。使用完整包时，向 Agent 提供完整包解压根目录，或在启动 Agent 的环境中设置 `ENGINEERING_GOVERNANCE_ROOT`。在源码树或完整包内直接使用 Skill 时，也可以从其真实文件路径定位根目录。
+Install or link `skills/engineering-governance/` into your Agent host's Skill search path. For a copied Skill with a separate full installation, give the Agent the full bundle's root or set `ENGINEERING_GOVERNANCE_ROOT` in the Agent's environment. A link into the source tree or full bundle resolves the root through the real Skill path.
 
-## 在目标项目中验证 YAML
+## Validating YAML in a target project
 
-各项目维护自己的 `truth/`。以下命令在目标项目根目录执行。已有虚拟环境时，直接激活并使用它执行依赖安装和校验。
+Use the same Python environment for installation and validation. Run from the target project and point the validator to its records.
 
 ```sh
 export ENGINEERING_GOVERNANCE_ROOT=/tmp/engineering-governance-full
@@ -34,4 +34,6 @@ python3 -m pip install -r "$ENGINEERING_GOVERNANCE_ROOT/requirements.txt"
 python3 "$ENGINEERING_GOVERNANCE_ROOT/scripts/validate_truth.py" "$PWD/truth"
 ```
 
-将 `"$PWD/truth"` 换成项目实际使用的记录目录。命令以 `PASS` 或 `FAIL` 汇总结构和引用检查，出错时返回非零值并报告相关文件。涉及已确认需求时，仍需按规范核对需求含义与验收依据。
+The validator exits with `0` on pass, `1` when records fail validation, or `2` for invalid arguments or unavailable Python dependencies. Read the diagnostics for the cause.
+
+Source maintainers can refresh the standalone Skill's portable rules with `python scripts/build_summary.py`. ZIP builds copy the authoritative rules directly.

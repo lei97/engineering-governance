@@ -1,3 +1,5 @@
+> **English summary.** Candidate research direction, not yet verified. The question is how the discovery, formation, judgment, review, and revision of engineering knowledge can become observable, traceable, and verifiable engineering activity as software evolves. The hypothesis: where raw evidence is hard to reacquire, knowledge reconstruction is expensive, or a wrong judgment is costly, explicitly recording claims, grounds, applicability, and judgment history may lower total cost or improve reliability compared with keeping raw evidence alone. It proposes a deterministic impact analysis that only raises review items and never rules on truth or adoption, and names its own falsification condition. The current decision is to archive the direction without changing the Schema or starting a new experiment. The body is the archived final draft and is kept in its original language. The v0.2 Economy principle adopts the reconstruction-versus-persistence trade-off as a judgment, not as a mechanism.
+
 # 工程知识与软件的共同演进
 
 **状态：候选研究方向，尚未验证。**

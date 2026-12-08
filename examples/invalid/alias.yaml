@@ -1,6 +1,6 @@
 id: OBS-002
 kind: observation
-title: 使用别名
+title: Uses an alias
 status: proposed
 statement: *s
 origin: SRC-001

@@ -1,6 +1,6 @@
 id: SRC-001
 kind: source
-title: 反例共用的来源
+title: Source shared by the invalid examples
 status: proposed
-statement: 这条来源记录供反例验证引用类型和存在性。
+statement: This source record lets the invalid examples exercise reference type and existence checks.
 location: README.md

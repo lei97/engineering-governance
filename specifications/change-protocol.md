@@ -1,17 +1,20 @@
-# 变更协议（最小版）
+# Change Protocol
 
-1. 读取当前任务与授权，检查工作区是否有未提交改动。
-2. 确认当前模式和待触及的真源范围；尚无权威时提出候选而非宣称已确认。
-3. 区分原始事实、推断及操作建议；确认关键引用。
-4. 在实现或验收依赖已确认需求的解释时，先按[需求理解核对](#需求理解核对)处理。
-5. 先做最小变更，保持实验与正式文件隔离。
-6. 运行确定性校验并执行相关测试；记录未覆盖的风险。
-7. 报告变更范围、证据、限制与待决事项。禁止未经请求覆盖用户已有修改。
+Use the existing issue, pull request, or verification record when a decision needs durable evidence.
 
-根据变更的影响范围、不确定性和恢复成本，选择足以验证变更的核对、留证和测试范围。影响小、语义明确且易恢复的变更可以简短核对，并执行与风险相称的检查。需要扩大检查时，优先覆盖可能受影响且难以恢复的行为。
+## Changes to commitments
 
-## 需求理解核对
+- **Requirement or acceptance change.** Cite the current requirement and proposed change. Identify affected criteria, contracts, implementation, and tests. Obtain a ruling for changes outside existing authorization. Update the authoritative record and cite the decision that covers the revised criteria.
+- **Scope expansion.** Identify the added work, its effect on acceptance, and its verification cost. Proceed within existing authorization. Seek a decision if the additional work exceeds it.
 
-1. 在作者可查阅的任务沟通或验证记录中，引用同一份已确认需求及其原始依据，简要复述必要前提、允许与禁止的行为、可观察的完成条件。标出与本任务相关且需求尚未规定的行为。
-2. 对照需求和原始依据，核对遗漏的前提、额外假设和相互冲突的解释。已有依据足以明确解释时，按确认的范围推进。
-3. 若依据仍不足以消除会改变实现或验收的歧义、缺口或冲突，说明待定内容、依据和影响，并向有权裁定的人确认。只暂缓依赖该裁定的步骤，继续推进已明确且获授权的工作。记录裁定及依据，按确认后的解释继续实施和验证。
+## Findings and retries
+
+Check findings against the baseline and the current acceptance criteria. Resolve defects that block acceptance or introduce an unacceptable regression. Track unrelated existing defects and technical debt separately when follow-up is warranted. Keep unconfirmed findings as hypotheses. Escalate serious safety or data-loss risks through the project's release rules regardless of their age.
+
+When attempts repeatedly fail under the same premise, stop repeating the fix. Test the premise with a check that could disprove it. Continue when new evidence or a changed approach warrants the cost.
+
+## Verification and acceptance
+
+Choose checks by the uncertainty they resolve, their cost, and their dependencies. When feasible, run cheaper checks first and resolve blocking findings before authorizing a costly acceptance run. Identify the candidate revision, resource prerequisites, expected evidence, and acceptance scope. Early device investigation is appropriate when it answers a question that cheaper evidence cannot resolve.
+
+Recheck the applicability of earlier evidence when the candidate, criteria, or relevant environment changes. Reuse evidence with a traceable basis and rerun affected checks. Give a recovery condition for required checks blocked by resources or budget. Mark outcomes with insufficient evidence as unresolved. Close the task when the current criteria have applicable evidence and blocking findings are resolved.

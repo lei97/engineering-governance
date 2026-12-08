@@ -1,50 +1,24 @@
-# Engineering Governance — v0.1 (experimental)
+# Engineering Governance v0.2
 
-Engineering Governance 是供需求作者和 Agent 共用的工程治理 Skill。v0.1 首先检验，在需求已经确认的前提下，用简洁、受约束的 YAML 管理需求真源，能否减少解读时的隐含假设、歧义和遗漏。
+An experimental Skill for applying authorized requirements, controlling changes, and accepting engineering outcomes on evidence. Routine work uses existing project records. Requirement changes, repair findings, and costly verification have targeted guidance. [Principles](specifications/principles.md) · [Change protocol](specifications/change-protocol.md)
 
-**当前为实验原型。** E001 和 E002 已完成各自的案例对照，E003 的工程知识提取与复用研究也已阶段性收口。现行 Schema 继续作为实验基线。 [E001 与 E002 联合复盘](docs/v0.1-experiment-retrospective.md) · [E003 阶段复盘](experiments/E003-knowledge-graph/retrospective.md) · [v0.1 版本确认记录](docs/v0.1-review.md)
+## Install and verify
 
-## 快速验证
+The light bundle carries the Skill and its essential governance rules. The full bundle adds the complete specifications and structural YAML validator. Each project owns its requirements and evidence. [Installation guide](docs/install.md)
 
-```bash
+```sh
 python -m pip install -r requirements.txt
 python scripts/validate_truth.py truth
 python scripts/validate_truth.py examples/valid
-python scripts/validate_truth.py examples/invalid  # 应当失败
 python -m unittest discover -s tests -v
 ```
 
-验证器可检查限定 YAML 语法、Schema 结构、全局 ID 唯一性、引用存在性、类型匹配、非自引用；无法证明需求符合人的真实意图。
+The validator checks record format and references. Review intent, authorization, and acceptance against the original evidence. [Source of truth](specifications/source-of-truth.md)
 
-## 仓库导览
+## Project history
 
-- `skills/engineering-governance/SKILL.md`：可移植 Skill 入口；根据任务按需读取五种模式。
-- `specifications/`：权威规范草案，Skill 不重复定义规则。
-- `schemas/knowledge.schema.json`：真源记录的结构契约。
-- 本仓库已确认的目标与首轮范围存于 `truth/`，各自引用作者原话。[表达目标 REQ-100](truth/REQ-100.yaml) · [首轮范围 REQ-101](truth/REQ-101.yaml)
-- `examples/valid/` 与 `examples/invalid/`：正反样例。
-- E001 首轮的任务、评阅方法和记录模板见[需求解释对照](experiments/E001/README.md)。
-- 真实开发中值得回查的知识问题记录在[工程观察](observations/README.md)。
-- 工程知识维护的候选方向及讨论原文见[工程知识与软件的共同演进](research/engineering-knowledge-coevolution.md)。
-- `scripts/validate_truth.py`：确定性检查，不调用 LLM。
-- `research/references.md`：外部资料与采用边界。
+The repository's confirmed goals are to make requirement interpretations checkable and to compare interpretations of one confirmed requirement in the first v0.1 experiment. [REQ-100](truth/REQ-100.yaml) · [REQ-101](truth/REQ-101.yaml)
 
-## 使用于其他项目
+The v0.1 experiments support checkable YAML structure and references. Their case-level comparisons showed no clear interpretation or delivery advantage from the added structures tested. [E001 and E002 retrospective](docs/v0.1-experiment-retrospective.md) · [E003 retrospective](experiments/E003-knowledge-graph/retrospective.md)
 
-v0.1.1 试用候选提供两种分发包。轻量包用于在 Agent 中使用 Skill，完整包附带权威规范、Schema 和校验器。项目自行维护 `truth/`。构建、安装和验证步骤见[外部项目使用指南](docs/install.md)。
-
-## 设计边界
-
-- 项目知识归项目所有；Skill 只定义治理方法。
-- 真实任务必须先识别约束和工作区状态，保护未提交改动。
-- `accepted` 仅代表需求获授权确认，不代表已实现或已通过测试。
-- 逆向得到的是行为观察或推断，不能直接升级为正式需求。
-- 原包比较 Markdown、YAML 与代码及零散注释的三组协议已保留，供后续研究真源识别与冲突处理。[原三组协议](experiments/E001/truth-identification/README.md)
-
-## 后续候选
-
-v0.2 再考虑生命周期转换、权威冲突解析、双向追溯、变更影响图、复杂引用关系及多模型一致性统计。
-
-## 来源
-
-见 `research/references.md`。本工程的 YAML profile 比 YAML 1.2.2 更严格，属于本仓库的约定，不是 YAML 官方的强制要求。
+See the v0.2 redesign record for the comparison, compatibility notes, and verification limits. Active guidance is in English. Historical evidence retains its original wording. [v0.2 redesign](docs/v0.2-redesign.md) · [Engineering observations](observations/README.md)

@@ -1,5 +1,5 @@
-# Repair mode
+# Repair Mode
 
-Establish expected vs actual behavior and a reproduction. Limit scope, preserve unrelated changes, add regression evidence, and do not rewrite the requirement merely to match the implementation.
+Reproduce the mismatch between expected and actual behavior. Verify the repair with a regression check that distinguishes the baseline from the candidate, and check relevant behavior that should continue to work.
 
-See `specifications/modes.md` at the resolved governance root for the normative policy.
+Use the change protocol for findings, repeated failures, and costly verification. If device access is scarce, isolate the disputed behavior behind a testable interface when local evidence can answer the same question.

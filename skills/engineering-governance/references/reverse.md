@@ -1,5 +1,3 @@
-# Reverse mode
+# Reverse Mode
 
-Inspect implementation and behavior without assuming either is intended design. Separate observations, inferences, and proposed contracts. Seek independent confirmation before promoting findings to requirements.
-
-See `specifications/modes.md` at the resolved governance root for the normative policy.
+Separate reproducible behavior from inferences about intent. Cite the code or run that supports each observation. Route proposed contracts to the authorized owner for confirmation.

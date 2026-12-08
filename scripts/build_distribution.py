@@ -3,6 +3,8 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from build_summary import PORTABLE_RULES
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -28,9 +30,14 @@ def main():
 
     archive = BytesIO()
     try:
+        rule_bytes = {source: (ROOT / source).read_bytes() for source in PORTABLE_RULES.values()}
         with ZipFile(archive, "w", ZIP_DEFLATED) as bundle:
-            for path in files:
-                bundle.write(ROOT / path, arcname=path.as_posix())
+            for path in sorted(set(files) | PORTABLE_RULES.keys()):
+                source = PORTABLE_RULES.get(path, path)
+                if source in rule_bytes:
+                    bundle.writestr(path.as_posix(), rule_bytes[source])
+                else:
+                    bundle.write(ROOT / source, arcname=path.as_posix())
 
         output = args.output.open("xb")
         try:

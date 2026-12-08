@@ -1,32 +1,9 @@
-# 工程观察
+# Engineering Observations
 
-Imagine、实际工作或其他项目在正常开发中出现值得回查的知识问题时，可以在本目录记一份观察。优先关注带来重复分析、判断错误、返工或沟通成本的事件。一件事写一份短 Markdown，按需记录。
+Start with the existing issue, diff, tests, CI, and runtime or device logs. Use them to reconstruct what happened and what was known at the time.
 
-写清事件发生时能查到什么，以及后来才找到什么。把亲历现象、已有证据和待验证的解释分开。某项原因暂时无法确定时，保留待核实的状态。等多个真实事件显示出可能的共同机制，再评估是否值得开展对照实验。
+Capture a consequential decision or evidence gap in the existing task record when it affects follow-up. Useful signals include repeated device runs, scope expansion, invalidated evidence, wrong acceptance, and recurring requests for the same context. Give the task or revision, observed effect, evidence links, and any explanations still to verify.
 
-## 可复制模板
+Use a short note here when a reusable observation has no suitable project record. Keep observed behavior separate from conclusions drawn later. Use session records selectively for anomalies, disputes, or an approved study.
 
-```markdown
-# 工程观察 · <事件标题>
-
-## 背景
-当时在做什么任务？涉及哪个项目、版本或工作阶段？
-
-## 实际现象
-人或 Agent 做了什么？实际遇到了什么问题？
-
-## 已有知识
-当时有哪些相关需求、文档、代码、测试或历史经验？它们分别适用于什么范围？
-
-## 知识缺口
-哪些信息当时找不到、被遗漏，或在找到后用错了？能确认到哪一步？
-
-## 工程影响
-实际发生了哪些重复分析、错误实现、返工或沟通成本？
-
-## 证据
-列出能回查的提交、会话、测试或运行日志。必要时注明版本和时间。
-
-## 待验证的解释
-有哪些可能原因？还缺哪些证据才能区分它们？
-```
+For research, compare material anomalies with a small sample of routine outcomes when practical. Independent acceptance can uncover errors that left no anomaly signal. Use recurring mechanisms from real work to justify further study.

@@ -2,13 +2,24 @@
 """Validate restricted engineering YAML records."""
 import argparse
 import json
+import shlex
 import stat
 import sys
 from pathlib import Path
-import yaml
-from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
+
+try:
+    import yaml
+    from jsonschema import Draft202012Validator
+except ImportError:
+    if __name__ != '__main__':
+        raise
+    install = shlex.join([sys.executable, '-m', 'pip', 'install', '-r', str(ROOT / 'requirements.txt')])
+    print('Cannot validate: Python dependencies are unavailable.', file=sys.stderr)
+    print(f'Install them in this Python environment:\n  {install}', file=sys.stderr)
+    sys.exit(2)
+
 PREFIX = dict(requirement='REQ', source='SRC', contract='CON', artifact='ART', test='TEST', observation='OBS')
 TARGETS = dict(refined_by={'REQ','CON'}, implemented_by={'ART'}, verified_by={'TEST'}, derived_from=set(PREFIX.values()))
 

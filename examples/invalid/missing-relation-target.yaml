@@ -1,8 +1,8 @@
 id: ART-903
 kind: artifact
-title: 验证目标不存在
+title: Verification target does not exist
 status: proposed
-statement: 这条记录的验证关系指向不存在的测试记录。
+statement: The verification relation of this record targets a test record that does not exist.
 relations:
   verified_by:
     - TEST-999

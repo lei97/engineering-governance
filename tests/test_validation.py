@@ -66,7 +66,7 @@ class ValidationTests(unittest.TestCase):
             shutil.copytree(ROOT / 'examples/invalid', examples)
             path = examples / 'missing-acceptance.yaml'
             record = load_restricted(path)
-            record['acceptance'] = ['校验器可以读取补齐的验收条件。']
+            record['acceptance'] = ['The validator can read the restored acceptance criterion.']
             path.write_text(yaml.safe_dump(record, allow_unicode=True), encoding='utf-8')
 
             with self.assertRaisesRegex(self.failureException, "'acceptance' is a required property"):
@@ -181,6 +181,17 @@ class InputDiscoveryTests(unittest.TestCase):
         self.assertEqual(
             result.stderr.strip(), f'ERROR: {rejected}: unsupported .yml file extension; use .yaml'
         )
+
+    def test_missing_python_dependencies_do_not_report_a_validation_result(self):
+        result = subprocess.run(
+            [sys.executable, '-I', '-S', str(ROOT / 'scripts/validate_truth.py'), str(ROOT / 'truth')],
+            capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertEqual(result.stdout, '')
+        self.assertIn('pip install -r', result.stderr)
+        self.assertIn(str(ROOT / 'requirements.txt'), result.stderr)
+        self.assertNotIn('Traceback', result.stderr)
 
     def test_reports_unsupported_file_when_metadata_is_inaccessible(self):
         with tempfile.TemporaryDirectory() as temp:

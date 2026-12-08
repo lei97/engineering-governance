@@ -1,7 +1,7 @@
 id: ART-001
 kind: artifact
-title: 探索取消操作实现
+title: Exploration cancel implementation
 status: proposed
 statement: |
-  假定由探索会话控制器撤销候选修改；这里只记录候选实现位置。
+  Assumed to revert candidate edits through the exploration session controller; this record only names the candidate location.
 location: src/exploration-session.rs

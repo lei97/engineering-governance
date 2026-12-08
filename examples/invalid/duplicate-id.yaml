@@ -1,6 +1,6 @@
 id: SRC-001
 kind: source
-title: 重复的来源编号
+title: Duplicate source identifier
 status: proposed
-statement: 这条来源记录与共用来源使用了相同的编号。
+statement: This source record reuses the identifier of the shared source.
 location: README.md

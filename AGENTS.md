@@ -1,9 +1,10 @@
 # Repository Guidance
 
-- 本仓库的目标是可验证的工程治理探索，不是扩大治理文档数量。
-- 修改前检查工作区、任务边界及已有用户改动；禁止覆盖无关工作。
-- 权威规范在 `specifications/`；Skill 是入口与调度，不维护冲突的规则副本。
-- 若修改 `schemas/` 或校验器，必须同时增加或更新正反样例及测试。
-- 严格区分：用户确认、实验观察、Agent 推断；没有证据不得写为已验证事实。
-- 对不明确或缺少权限的正式需求变更必须请求授权；允许提出候选，不得擅自改状态为 accepted。
-- 实验改动保持隔离、可恢复，最终报告应包括局限和失败情况。
+- This repository explores verifiable engineering governance. It does not aim to grow the number of governance documents.
+- Before changing anything, check the working tree, the task boundary, and existing user changes. Never overwrite unrelated work.
+- The authoritative rules live in `specifications/`. The Skill is an entry point and dispatcher; it keeps no conflicting copy.
+- Changing `schemas/` or the validator requires adding or updating positive and negative examples and tests.
+- Keep user confirmation, experimental observation, and Agent inference strictly distinct. Nothing without evidence is written as verified fact.
+- Request authorization for an unclear or unauthorised change to a formal requirement. Propose candidates; never set a status to `accepted` on your own.
+- Keep experimental changes isolated and recoverable. Final reports include limitations and failures.
+- Edit the canonical principles and change protocol in `specifications/`. Refresh their bundled copies with `python scripts/build_summary.py`.

@@ -1,7 +1,8 @@
 id: SRC-100
 kind: source
-title: 需求作者重申 YAML 真源的目的
+title: The requirement author restates the purpose of YAML as source of truth
 status: accepted
 statement: |
-  作者在关联对话最后一轮写道“我再重申一下原因及目的（yaml作为真源管理），因为在确定的需求下，我想让隐含假设尽可能少，让作者和agent 的描述简洁，没有歧义，具有一致性的保障”。
+  Quoted verbatim from the author's final turn of the linked conversation: “我再重申一下原因及目的（yaml作为真源管理），因为在确定的需求下，我想让隐含假设尽可能少，让作者和agent 的描述简洁，没有歧义，具有一致性的保障”。
+  In English: the author wants YAML as the source of truth so that, under a settled requirement, implicit assumptions are as few as possible, author and Agent descriptions are concise and unambiguous, and consistency is guaranteed.
 location: chatgpt-conversation://6b0141a3-4e6c-83ec-8546-2139db0306b6

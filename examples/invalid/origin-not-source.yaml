@@ -1,6 +1,6 @@
 id: OBS-003
 kind: observation
-title: 来源实际是产物
+title: Origin is actually an artifact
 status: proposed
-statement: 这条观察所引用的编号对应的是一条产物记录。
+statement: The identifier this observation cites as its origin belongs to an artifact record.
 origin: SRC-010

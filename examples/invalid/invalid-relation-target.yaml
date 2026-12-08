@@ -1,8 +1,8 @@
 id: ART-902
 kind: artifact
-title: 验证关系指向来源
+title: Verification relation targets a source
 status: proposed
-statement: 这条记录把来源记录当作验证关系的目标。
+statement: This record uses a source record as the target of a verification relation.
 relations:
   verified_by:
     - SRC-001

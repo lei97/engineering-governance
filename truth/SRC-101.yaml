@@ -1,7 +1,8 @@
 id: SRC-101
 kind: source
-title: 维护者确认 v0.1 首轮实验范围
+title: The maintainer confirms the first v0.1 experiment scope
 status: accepted
 statement: |
-  在本次 v0.1 梳理中，维护者选择“优先做需求解释对照，保留原三组协议供后续使用”。
+  Quoted verbatim from the maintainer's answer during the v0.1 review: “优先做需求解释对照，保留原三组协议供后续使用”.
+  Compare requirement interpretations first and keep the original three-group protocol for later use.
 location: codex://threads/01a1feac-b19d-7fe2-8e02-7d79bb0ae832

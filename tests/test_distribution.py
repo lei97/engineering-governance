@@ -33,10 +33,18 @@ class DistributionTests(unittest.TestCase):
                     f"{skill}/references/{name}.md"
                     for name in (
                         "standard", "creative", "learning", "reverse", "repair",
-                        "governance-summary",
+                        "governance-summary", "change-protocol",
                     )
                 )
                 self.assertEqual(set(bundle.namelist()), expected)
+                for portable, canonical in (
+                    ("governance-summary.md", "principles.md"),
+                    ("change-protocol.md", "change-protocol.md"),
+                ):
+                    self.assertEqual(
+                        bundle.read(f"{skill}/references/{portable}"),
+                        (ROOT / "specifications" / canonical).read_bytes(),
+                    )
 
     def test_full_validates_external_project(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -63,6 +71,13 @@ class DistributionTests(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("PASS: 5 YAML records; 0 errors", result.stdout)
+
+    def test_portable_rules_are_current(self):
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts/build_summary.py"), "--check"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_build_preserves_existing_archive(self):
         with tempfile.TemporaryDirectory() as directory:

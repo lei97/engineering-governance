@@ -1,0 +1,6 @@
+id: SRC-1000
+kind: source
+title: Valid four-digit identifier
+status: proposed
+statement: A source identifier uses the source prefix and at least three digits.
+location: examples/id-format

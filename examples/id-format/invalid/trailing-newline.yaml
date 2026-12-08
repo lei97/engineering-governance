@@ -1,0 +1,6 @@
+id: "SRC-1000\n"
+kind: source
+title: Identifier with a trailing newline
+status: proposed
+statement: This source identifier ends with a newline after the digits.
+location: examples/id-format

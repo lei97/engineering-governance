@@ -2,9 +2,11 @@
 """Validate restricted engineering YAML records."""
 import argparse
 import json
+import os
 import shlex
 import stat
 import sys
+from fnmatch import fnmatch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,15 +58,40 @@ def load_restricted(path):
         raise ValueError('top-level mapping required')
     return data
 
+def discover_inputs(directory, errors):
+    files = []
+    unsupported_files = []
+    pending_directories = [directory]
+    while pending_directories:
+        folder = pending_directories.pop()
+        subdirectories = []
+        try:
+            with os.scandir(folder) as entries:
+                for entry in entries:
+                    path = folder / entry.name
+                    try:
+                        is_directory = entry.is_dir(follow_symlinks=False)
+                    except OSError as exc:
+                        errors.append(f'{path}: cannot inspect directory entry: {exc.strerror or exc}')
+                        continue
+                    if is_directory:
+                        subdirectories.append(path)
+                    elif fnmatch(entry.name, '*.yaml'):
+                        files.append(path)
+                    elif entry.name.endswith('.yml'):
+                        unsupported_files.append(path)
+        except OSError as exc:
+            errors.append(f'{folder}: cannot scan directory: {exc.strerror or exc}')
+        pending_directories.extend(sorted(subdirectories, reverse=True))
+    return sorted(files), sorted(unsupported_files)
+
 def validate_path(directory):
     schema = json.loads((ROOT/'schemas/knowledge.schema.json').read_text(encoding='utf-8'))
     validator = Draft202012Validator(schema)
-    files = sorted(directory.rglob('*.yaml'))
-    count = len(files)
     errors = []
-    for path in sorted(directory.rglob('*.yml')):
-        if not path.name.endswith('.yml'):
-            continue
+    files, unsupported_files = discover_inputs(directory, errors)
+    count = len(files)
+    for path in unsupported_files:
         try:
             if not stat.S_ISREG(path.stat().st_mode):
                 continue
@@ -135,8 +162,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
     args = parser.parse_args()
-    if not args.directory.is_dir():
+    try:
+        root_mode = args.directory.stat().st_mode
+    except (FileNotFoundError, NotADirectoryError):
         parser.error('expected existing directory')
+    except OSError:
+        # The scanner will report an inaccessible root with the validation summary.
+        pass
+    else:
+        if not stat.S_ISDIR(root_mode):
+            parser.error('expected existing directory')
     errors, count = validate_path(args.directory)
     for error in errors:
         print('ERROR:', error, file=sys.stderr)

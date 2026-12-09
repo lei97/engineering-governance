@@ -1,4 +1,4 @@
-# Engineering Governance v0.2
+# Engineering Governance v0.2.1
 
 An experimental Skill for applying authorized requirements, controlling changes, and accepting engineering outcomes on evidence. Routine work uses existing project records. Requirement changes, repair findings, and costly verification have targeted guidance. [Principles](specifications/principles.md) · [Change protocol](specifications/change-protocol.md)
 

@@ -22,7 +22,7 @@ python3 -m zipfile -e /tmp/engineering-governance-full.zip /tmp/engineering-gove
 
 Install or link `skills/engineering-governance/` into your Agent host's Skill search path. For a copied Skill with a separate full installation, give the Agent the full bundle's root or set `ENGINEERING_GOVERNANCE_ROOT` in the Agent's environment. A link into the source tree or full bundle resolves the root through the real Skill path.
 
-For a separate full installation, check that `specifications/change-protocol.md` contains the compatibility marker required by the Skill. v0.2 expects `<!-- change-protocol-version: 2 -->`. When the full installation is missing or incompatible, the Skill uses its bundled rules. Use bundles built from the same commit to get the same revision of the rules.
+Pair the Skill with a full bundle from the same revision. The Skill uses its packaged rules when the full installation is unavailable or its protocol marker differs from the one required by `SKILL.md`.
 
 ## Validating YAML in a target project
 

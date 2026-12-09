@@ -1,10 +1,10 @@
 # Governance Principles
 
-- **Grounds.** Base consequential decisions on evidence that applies. Distinguish authorized requirements, observations, and inferences. Refer any conflict between implementation and confirmed intent to the requirement owner.
-- **Boundaries.** Check the working tree before edits. Protect unrelated work and stay within the authorized scope, resources, and contracts. Keep experiments isolated and reversible.
-- **Commitments.** Before a costly, high-impact, or hard-to-reverse action, share the intended action, grounds, expected outcome, and what would invalidate the decision. Proceed with routine, reversible work under existing authorization.
-- **Evidence.** Use checkable evidence to judge each current acceptance criterion. Record human authorization before assigning `accepted` and track implementation and verification separately. Report results, checks, and any unresolved limits or decisions.
-- **Economy.** Scale governance to impact, uncertainty, and recovery cost. Start with existing issues, diffs, tests, CI, and logs. Reconstruct what is cheap and reliable, and retain authorized decisions or evidence that is costly to recover. Review governance steps for their demonstrated value.
+- **Grounds.** Base consequential decisions on applicable evidence. Distinguish confirmed requirements, observations, and hypotheses.
+- **Boundaries.** Check the working tree before edits. Protect existing work and respect authorization, safety, and resource limits. Keep experiments isolated and reversible.
+- **Autonomy.** Choose an approach within existing authorization. Before consequential actions, share the evidence, uncertainty, and expected effects that matter to the decision.
+- **Acceptance.** Record human authorization before assigning `accepted`. Track implementation and verification separately. Use the authorized criteria, applicable evidence, and required project checks.
+- **Economy.** Scale effort to impact and recovery cost. Reuse existing project evidence and retain decisions or evidence that are hard to recover and matter to later work. Stop or defer when further work has no justified next step. Preserve recoverable work and report partial or unresolved results.
 
 ## Requirement interpretation
 

@@ -4,7 +4,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REFERENCES = Path("skills/engineering-governance/references")
+SKILL = Path("skills/zhong")
+REFERENCES = SKILL / "references"
 PORTABLE_RULES = {
     REFERENCES / "governance-summary.md": Path("specifications/principles.md"),
     REFERENCES / "change-protocol.md": Path("specifications/change-protocol.md"),

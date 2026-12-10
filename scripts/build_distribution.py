@@ -3,21 +3,20 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from build_summary import PORTABLE_RULES
+from build_summary import PORTABLE_RULES, SKILL
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Build a portable Engineering Governance ZIP.")
+    parser = argparse.ArgumentParser(description="Build a portable Zhong ZIP.")
     parser.add_argument("variant", choices=("light", "full"))
     parser.add_argument("output", type=Path, help="path to a new ZIP file")
     args = parser.parse_args()
 
-    skill = Path("skills/engineering-governance")
-    files = [Path("LICENSE"), Path("docs/install.md"), skill / "SKILL.md"]
-    references = ROOT / skill / "references"
+    files = [Path("LICENSE"), Path("docs/install.md"), SKILL / "SKILL.md"]
+    references = ROOT / SKILL / "references"
     files.extend(path.relative_to(ROOT) for path in sorted(references.glob("*.md")))
     if args.variant == "full":
         specifications = ROOT / "specifications"

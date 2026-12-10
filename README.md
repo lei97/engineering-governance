@@ -1,6 +1,6 @@
-# Engineering Governance v0.2.1
+# Zhong · 中 v0.2.1
 
-An experimental Skill for applying authorized requirements, controlling changes, and accepting engineering outcomes on evidence. Routine work uses existing project records. Requirement changes, repair findings, and costly verification have targeted guidance. [Principles](specifications/principles.md) · [Change protocol](specifications/change-protocol.md)
+Zhong studies knowledge, contracts, evidence, cost, and efficiency in engineering. Its experimental Skill applies authorized requirements, controls changes, and accepts engineering outcomes on evidence. Routine work uses existing project records. Requirement changes, repair findings, and costly verification have targeted guidance. [Principles](specifications/principles.md) · [Change protocol](specifications/change-protocol.md)
 
 ## Install and verify
 
@@ -16,6 +16,8 @@ python -m unittest discover -s tests -v
 The validator checks record format and references. Review intent, authorization, and acceptance against the original evidence. [Source of truth](specifications/source-of-truth.md)
 
 ## Project history
+
+Earlier releases used the name Engineering Governance.
 
 The repository's confirmed goals are to make requirement interpretations checkable and to compare interpretations of one confirmed requirement in the first v0.1 experiment. [REQ-100](truth/REQ-100.yaml) · [REQ-101](truth/REQ-101.yaml)
 

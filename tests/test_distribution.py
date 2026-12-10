@@ -27,7 +27,7 @@ class DistributionTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
 
             with ZipFile(destination) as bundle:
-                skill = "skills/engineering-governance"
+                skill = "skills/zhong"
                 expected = {"LICENSE", "docs/install.md", f"{skill}/SKILL.md"}
                 expected.update(
                     f"{skill}/references/{name}.md"
@@ -37,13 +37,15 @@ class DistributionTests(unittest.TestCase):
                     )
                 )
                 self.assertEqual(set(bundle.namelist()), expected)
+                entrypoint = bundle.read(f"{skill}/SKILL.md")
+                self.assertIn(b"\nname: zhong\n", entrypoint)
                 protocol = bundle.read(f"{skill}/references/change-protocol.md")
                 markers = [
                     line for line in protocol.splitlines()
                     if line.startswith(b"<!-- change-protocol-version: ")
                 ]
                 self.assertEqual(len(markers), 1)
-                self.assertIn(markers[0], bundle.read(f"{skill}/SKILL.md"))
+                self.assertIn(markers[0], entrypoint)
                 for portable, canonical in (
                     ("governance-summary.md", "principles.md"),
                     ("change-protocol.md", "change-protocol.md"),

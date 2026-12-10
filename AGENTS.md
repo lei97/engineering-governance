@@ -1,6 +1,6 @@
 # Repository Guidance
 
-- This repository explores verifiable engineering governance. It does not aim to grow the number of governance documents.
+- Zhong explores verifiable engineering governance. It does not aim to grow the number of governance documents.
 - Before changing anything, check the working tree, the task boundary, and existing user changes. Never overwrite unrelated work.
 - The authoritative rules live in `specifications/`. The Skill is an entry point and dispatcher; it keeps no conflicting copy.
 - Changing `schemas/` or the validator requires adding or updating positive and negative examples and tests.
